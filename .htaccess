@@ -1,0 +1,7 @@
+# Fusion Admin — local Apache (XAMPP).
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# If this app is not at the server root, set ErrorDocument to the full URL path, e.g.:
+# ErrorDocument 404 /projects/admin%20panel/404.php

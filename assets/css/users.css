@@ -1,0 +1,59 @@
+/* Users / Managers list */
+
+.page-header .users-add-link {
+  text-decoration: none;
+}
+
+.data-table--users tbody tr:nth-child(even) {
+  background: #f4f9fd;
+}
+
+.data-table--users tbody tr:hover {
+  background: #eef6fc;
+}
+
+.data-table--users tbody tr:nth-child(even):hover {
+  background: #e8f2fa;
+}
+
+.user-name-cell .user-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 12px;
+}
+
+.user-name-cell .user-email {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.user-cell-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 260px;
+}
+
+.user-cell-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-medium);
+  background: #eef1f4;
+  border: 1px solid #dde2e8;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.data-table--users .badge-inactive {
+  background: #fce4ec;
+  color: #ad1457;
+  border: 1px solid #f8bbd9;
+}
+
+.data-table--users .col-total-rooms {
+  text-align: center;
+  font-weight: 600;
+}

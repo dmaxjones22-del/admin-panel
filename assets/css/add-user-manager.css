@@ -1,0 +1,363 @@
+/* Add New User / Manager */
+
+.aum-scheduling-views {
+  margin-top: 8px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: var(--primary-light, #f0f4ff);
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.aum-spec-note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-medium);
+  margin: 0 0 14px;
+}
+
+.aum-spec-note strong {
+  color: var(--text-dark);
+}
+
+.aum-schedule-only-hint {
+  font-size: 11px;
+  color: var(--text-light);
+  margin: 8px 0 0;
+}
+
+.page-back-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page-back-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.page-back-header .subtitle {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-dark);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.back-link:hover {
+  background: var(--primary-light);
+  color: var(--primary-blue);
+}
+
+.form-section {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.section-title.blue {
+  color: var(--primary-blue);
+  border-bottom-color: var(--primary-blue);
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-medium);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.aum-section-toggle {
+  margin-bottom: 18px;
+}
+
+.aum-section-toggle label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.aum-section-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-blue);
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.input-with-btn .form-control {
+  flex: 1;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: var(--primary-blue);
+  color: white;
+  font-size: 11px;
+  border-radius: 14px;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.tag-remove:hover {
+  opacity: 1;
+}
+
+.password-reset-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.password-reset-row .form-group {
+  flex: 1;
+  min-width: 200px;
+  margin-bottom: 0;
+}
+
+.aum-table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.aum-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.aum-table th,
+.aum-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.aum-table th {
+  background: var(--bg-light);
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.aum-table tfoot td {
+  font-weight: 600;
+  border-top: 2px solid var(--border-color);
+  background: #fafbfc;
+}
+
+.aum-table .actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.aum-room-picker-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.aum-room-picker {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  min-width: 220px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--bg-light);
+}
+
+.aum-assign-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.aum-assign-all input {
+  accent-color: var(--primary-blue);
+}
+
+.aum-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aum-room-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aum-room-item input {
+  accent-color: var(--primary-blue);
+}
+
+.aum-dorm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.aum-dorm-toolbar .form-group {
+  margin-bottom: 0;
+  min-width: 160px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.settings-grid .form-group label {
+  font-weight: 500;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-dark);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.checkbox-line input {
+  margin-top: 2px;
+  accent-color: var(--primary-blue);
+  flex-shrink: 0;
+}
+
+.radio-group {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.radio-pill {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  background: white;
+  border-right: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.radio-pill:last-child {
+  border-right: none;
+}
+
+.radio-pill input[type="radio"] {
+  display: none;
+}
+
+.radio-pill.active,
+.radio-pill:has(input:checked) {
+  background: var(--primary-blue);
+  color: white;
+}
+
+.form-actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 0 24px;
+}
+
+.form-actions-bar .btn {
+  min-width: 140px;
+}
+
+@media (max-width: 960px) {
+  .form-grid.cols-4,
+  .settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid.cols-2,
+  .form-grid.cols-3,
+  .form-grid.cols-4,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}

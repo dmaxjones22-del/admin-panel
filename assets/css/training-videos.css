@@ -1,0 +1,77 @@
+/* Training Videos — How it works */
+
+.tv-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tv-toolbar .search-box {
+  flex: 1;
+  min-width: 200px;
+  max-width: 360px;
+}
+
+.data-table--training-videos thead th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-medium, #5f6368);
+}
+
+.tv-video-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tv-thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #e8eaed;
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.tv-video-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+
+.tv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-tv-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn-tv-play .tv-icon-play {
+  flex-shrink: 0;
+}
+
+.btn-tv-upload-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn-tv-upload-version .tv-icon-upload {
+  flex-shrink: 0;
+}

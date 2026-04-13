@@ -1,0 +1,50 @@
+/* Roles & Permissions list */
+
+.page-header .roles-add-new-link {
+  text-decoration: none;
+}
+
+.data-table--roles tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.data-table--roles tbody tr:hover {
+  background: #f0f6fc;
+}
+
+.role-title-cell .role-created {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.role-permissions-cell {
+  vertical-align: top;
+  max-width: 420px;
+}
+
+.role-perm-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.role-perm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.role-perm-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-medium);
+  background: #e8eaed;
+  border: 1px solid #d5d8de;
+  border-radius: 12px;
+  white-space: nowrap;
+}

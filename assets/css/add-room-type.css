@@ -1,0 +1,107 @@
+/* Add Room Type */
+
+.page-back-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page-back-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.page-back-header .subtitle {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-dark);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.back-link:hover {
+  background: var(--primary-light);
+  color: var(--primary-blue);
+}
+
+.add-room-type-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.add-room-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px 20px;
+  align-items: end;
+  margin-bottom: 8px;
+}
+
+.add-room-type-card .form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-medium);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-field input[type='color'] {
+  width: 48px;
+  height: 38px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: var(--bg-white);
+}
+
+.color-field .form-control {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.add-room-type-card .form-actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.add-room-type-card .form-actions-bar .btn {
+  min-width: 140px;
+}
+
+@media (max-width: 900px) {
+  .add-room-type-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .add-room-type-grid {
+    grid-template-columns: 1fr;
+  }
+}
