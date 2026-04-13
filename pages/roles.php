@@ -19,6 +19,8 @@ function role_permission_block($rows, $pillsPerRow)
 
 $page_title = 'Roles & Permissions';
 $extra_stylesheets = ['assets/css/roles.css'];
+require_once __DIR__ . '/../includes/data.php';
+$roles = fusion_roles();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -61,48 +63,22 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($roles as $role) : ?>
                 <tr>
-                    <td>26</td>
+                    <td><?= (int) $role['list_index'] ?></td>
                     <td class="role-title-cell">
-                        <strong>Camp Field Liaison</strong>
-                        <div class="role-created">Created Aug 18, 2025 at 4:24 PM</div>
+                        <strong><?= htmlspecialchars($role['title'], ENT_QUOTES, 'UTF-8') ?></strong>
+                        <div class="role-created"><?= htmlspecialchars($role['created_label'], ENT_QUOTES, 'UTF-8') ?></div>
                     </td>
                     <td class="role-permissions-cell">
-                        <?= role_permission_block(3, 5) ?>
+                        <?= role_permission_block((int) $role['perm_rows'], (int) $role['perm_pills_per_row']) ?>
                     </td>
                     <td class="actions">
                         <button type="button" class="btn btn-edit btn-sm">Edit</button>
                         <button type="button" class="btn btn-danger btn-sm">Delete</button>
                     </td>
                 </tr>
-                <tr>
-                    <td>27</td>
-                    <td class="role-title-cell">
-                        <strong>Admin</strong>
-                        <div class="role-created">Created Aug 18, 2025 at 4:24 PM</div>
-                    </td>
-                    <td class="role-permissions-cell">
-                        <?= role_permission_block(7, 6) ?>
-                    </td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>28</td>
-                    <td class="role-title-cell">
-                        <strong>Manager</strong>
-                        <div class="role-created">Created Aug 18, 2025 at 4:24 PM</div>
-                    </td>
-                    <td class="role-permissions-cell">
-                        <?= role_permission_block(4, 5) ?>
-                    </td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
         <div class="table-footer">

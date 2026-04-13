@@ -1,7 +1,8 @@
 <?php
 $page_title = 'Project Modules';
 require_once __DIR__ . '/../includes/project-modules-options.php';
-$pm_module_count = count($project_modules_options);
+$pm_rows = fusion_project_module_rows();
+$pm_module_count = count($pm_rows);
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -35,19 +36,18 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
-                <?php
-                $pm_project = 'Project Name Goes Here';
-                $pm_user_type = 'Schedule Coordinator';
-                foreach ($project_modules_options as $i => $module_label) :
+                <?php foreach ($pm_rows as $i => $pm) :
                     $n = $i + 1;
+                    $sched = !empty($pm['scheduling_active']);
+                    $resv = !empty($pm['reservation_active']);
                 ?>
                 <tr>
-                    <td><?= $n ?></td>
-                    <td><?= htmlspecialchars($pm_project) ?></td>
-                    <td><?= htmlspecialchars($pm_user_type) ?></td>
-                    <td><span class="pm-module-display"><?= htmlspecialchars($module_label, ENT_QUOTES, 'UTF-8') ?></span></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
+                    <td><?= (int) $n ?></td>
+                    <td><?= htmlspecialchars($pm['project_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($pm['user_type'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><span class="pm-module-display"><?= htmlspecialchars($pm['module_label'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                    <td><?php if ($sched) : ?><span class="badge badge-success">Active</span><?php else : ?><span class="badge badge-inactive">Inactive</span><?php endif; ?></td>
+                    <td><?php if ($resv) : ?><span class="badge badge-success">Active</span><?php else : ?><span class="badge badge-inactive">Inactive</span><?php endif; ?></td>
                     <td class="actions">
                         <button type="button" class="btn btn-edit btn-sm">Edit</button>
                         <button type="button" class="btn btn-danger btn-sm">Delete</button>

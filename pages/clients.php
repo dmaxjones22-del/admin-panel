@@ -1,5 +1,7 @@
 <?php
 $page_title = 'Clients';
+require_once __DIR__ . '/../includes/data.php';
+$clients = fusion_clients();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -44,84 +46,24 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($clients as $c) :
+                    $st = $c['status'] === 'active' ? 'badge-success' : 'badge-inactive';
+                    $sl = $c['status'] === 'active' ? 'Active' : 'Inactive';
+                ?>
                 <tr>
-                    <td>1</td>
-                    <td>Cenovus Energy Inc</td>
-                    <td>John Smith</td>
-                    <td>Johnsmith@email.com</td>
-                    <td>123 456 789</td>
-                    <td>123 Tundra Road, Resolute, NU X0A 0V0, Canada</td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
+                    <td><?= (int) $c['id'] ?></td>
+                    <td><?= htmlspecialchars($c['company_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($c['contact_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($c['email'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($c['phone'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($c['address'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><span class="badge <?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($sl, ENT_QUOTES, 'UTF-8') ?></span></td>
                     <td class="actions">
                         <button class="btn btn-edit btn-sm">Edit</button>
                         <button class="btn btn-danger btn-sm">Delete</button>
                     </td>
                 </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Cenovus Energy Inc</td>
-                    <td>John Smith</td>
-                    <td>Alexaflair@email.com</td>
-                    <td>123 456 789</td>
-                    <td>45 Wilderness Drive, Atlin, BC V0W 1A0, Canada</td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Cenovus Energy Inc</td>
-                    <td>John Smith</td>
-                    <td>Johnsmith@email.com</td>
-                    <td>123 456 789</td>
-                    <td>123 Tundra Road, Resolute, NU X0A 0V0, Canada</td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Cenovus Energy Inc</td>
-                    <td>John Smith</td>
-                    <td>Alexaflair@email.com</td>
-                    <td>123 456 789</td>
-                    <td>45 Wilderness Drive, Atlin, BC V0W 1A0, Canada</td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>Cenovus Energy Inc</td>
-                    <td>John Smith</td>
-                    <td>Johnsmith@email.com</td>
-                    <td>123 456 789</td>
-                    <td>123 Tundra Road, Resolute, NU X0A 0V0, Canada</td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>6</td>
-                    <td>Cenovus Energy Inc</td>
-                    <td>John Smith</td>
-                    <td>Alexaflair@email.com</td>
-                    <td>123 456 789</td>
-                    <td>45 Wilderness Drive, Atlin, BC V0W 1A0, Canada</td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
         <div class="table-footer">

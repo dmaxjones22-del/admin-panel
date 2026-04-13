@@ -1,12 +1,15 @@
 <?php
 $page_title = 'Room Types';
+require_once __DIR__ . '/../includes/data.php';
+$room_types = fusion_room_types();
+$room_types_total = fusion_room_types_total_rooms();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
         <div class="page-header-left">
             <h2>Room Types</h2>
             <div class="subtitle">Showing 26 - 50 of 170 entries</div>
-            <div class="subtitle room-types-total">Total Rooms: 452</div>
+            <div class="subtitle room-types-total">Total Rooms: <?= (int) $room_types_total ?></div>
         </div>
         <a href="add-room-type.php" class="btn btn-primary">Add New</a>
     </div>
@@ -31,25 +34,11 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
-                <?php
-                $room_type_rows = [
-                    ['Wellsite', 2],
-                    ['Sr. Executive', 22],
-                    ['Executive', 30],
-                    ['Jr. Executive', 38],
-                    ['Jack & Jill', 44],
-                    ['Wellsite', 2],
-                    ['Sr. Executive', 22],
-                    ['Executive', 30],
-                    ['Jr. Executive', 38],
-                    ['Jack & Jill', 44],
-                ];
-                foreach ($room_type_rows as $i => $row) :
-                ?>
+                <?php foreach ($room_types as $i => $row) : ?>
                 <tr>
-                    <td><?= $i + 1 ?></td>
-                    <td><strong><?= htmlspecialchars($row[0]) ?></strong></td>
-                    <td><?= (int) $row[1] ?></td>
+                    <td><?= (int) $i + 1 ?></td>
+                    <td><strong><?= htmlspecialchars($row['type_name'], ENT_QUOTES, 'UTF-8') ?></strong></td>
+                    <td><?= (int) $row['rooms_per_dorm'] ?></td>
                     <td class="actions">
                         <button class="btn btn-edit btn-sm">Edit</button>
                         <button class="btn btn-danger btn-sm">Delete</button>

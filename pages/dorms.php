@@ -1,5 +1,7 @@
 <?php
 $page_title = 'Dorms / Wellsites';
+require_once __DIR__ . '/../includes/data.php';
+$dorms = fusion_dorms();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -35,146 +37,24 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($dorms as $d) :
+                    $sch = $d['schematic'];
+                ?>
                 <tr>
-                    <td>1</td>
-                    <td>Executive Dorm</td>
-                    <td>Dorm</td>
-                    <td>30</td>
-                    <td>1</td>
-                    <td>NorthStar 2 - Courtyard Lounge</td>
-                    <td>Jun 15, 2025</td>
-                    <td><button type="button" class="btn btn-outline btn-sm btn-schematic-view">View</button></td>
+                    <td><?= (int) $d['list_index'] ?></td>
+                    <td><?= htmlspecialchars($d['name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($d['type_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= (int) $d['capacity'] ?></td>
+                    <td><?= htmlspecialchars((string) $d['floor'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($d['accommodation_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($d['added_label'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?php if ($sch === 'view') : ?><button type="button" class="btn btn-outline btn-sm btn-schematic-view">View</button><?php else : ?><button type="button" class="btn btn-sm btn-schematic-na" disabled>Can&#39;t View</button><?php endif; ?></td>
                     <td class="actions">
                         <button class="btn btn-edit btn-sm">Edit</button>
                         <button class="btn btn-danger btn-sm">Delete</button>
                     </td>
                 </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Senior Executive Dorm</td>
-                    <td>Dorm</td>
-                    <td>22</td>
-                    <td>1</td>
-                    <td>NorthStar 2 - Courtyard Lounge</td>
-                    <td>Aug 7, 2025</td>
-                    <td><button type="button" class="btn btn-outline btn-sm btn-schematic-view">View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Jack & Jill Dorm</td>
-                    <td>Dorm</td>
-                    <td>44</td>
-                    <td>3</td>
-                    <td>Mt. Bracey Lodge</td>
-                    <td>Jun 15, 2025</td>
-                    <td><button type="button" class="btn btn-outline btn-sm btn-schematic-view">View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Jr. Executive Dorm</td>
-                    <td>Dorm</td>
-                    <td>38</td>
-                    <td>2</td>
-                    <td>NorthStar 2 - Courtyard Lodge</td>
-                    <td>Draft</td>
-                    <td><button type="button" class="btn btn-outline btn-sm btn-schematic-view">View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>Hotel Floor 1</td>
-                    <td>Hotel</td>
-                    <td>30</td>
-                    <td>2</td>
-                    <td>---</td>
-                    <td>Jun 15, 2025</td>
-                    <td><button type="button" class="btn btn-sm btn-schematic-na" disabled>Can&#39;t View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>6</td>
-                    <td>Hotel Floor 2</td>
-                    <td>Hotel</td>
-                    <td>30</td>
-                    <td>1</td>
-                    <td>---</td>
-                    <td>Aug 7, 2025</td>
-                    <td><button type="button" class="btn btn-sm btn-schematic-na" disabled>Can&#39;t View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>7</td>
-                    <td>50/50 Wellsite</td>
-                    <td>Wellsite</td>
-                    <td>108</td>
-                    <td>1</td>
-                    <td>Mt. Bracey Lodge</td>
-                    <td>---</td>
-                    <td><button type="button" class="btn btn-outline btn-sm btn-schematic-view">View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>8</td>
-                    <td>Hotel Floor 3</td>
-                    <td>Hotel</td>
-                    <td>15</td>
-                    <td>1</td>
-                    <td>---</td>
-                    <td>Aug 7, 2025</td>
-                    <td><button type="button" class="btn btn-sm btn-schematic-na" disabled>Can&#39;t View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>9</td>
-                    <td>Hotel Floor 4</td>
-                    <td>Hotel</td>
-                    <td>30</td>
-                    <td>1</td>
-                    <td>---</td>
-                    <td>Jun 15, 2025</td>
-                    <td><button type="button" class="btn btn-sm btn-schematic-na" disabled>Can&#39;t View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>10</td>
-                    <td>Hotel Floor 5</td>
-                    <td>Hotel</td>
-                    <td>15</td>
-                    <td>1</td>
-                    <td>---</td>
-                    <td>Aug 7, 2025</td>
-                    <td><button type="button" class="btn btn-sm btn-schematic-na" disabled>Can&#39;t View</button></td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
         <div class="table-footer">

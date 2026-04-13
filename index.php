@@ -1,6 +1,7 @@
 <?php
 $page_title = 'Dashboard';
-$mock = require __DIR__ . '/includes/mock-data.php';
+require_once __DIR__ . '/includes/data.php';
+$mock = fusion_dashboard_snapshot();
 include __DIR__ . '/includes/layout-open.php';
 
 $stat_svg = [
@@ -13,7 +14,7 @@ $stat_svg = [
     <div class="page-header">
         <div class="page-header-left">
             <h2>Dashboard</h2>
-            <div class="subtitle">Overview of your system (demo data)</div>
+            <div class="subtitle">Overview of your system (MySQL)</div>
         </div>
     </div>
 

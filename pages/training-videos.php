@@ -1,6 +1,10 @@
 <?php
 $page_title = 'Training Videos';
 $extra_stylesheets = ['assets/css/training-videos.css'];
+require_once __DIR__ . '/../includes/data.php';
+$training_videos = fusion_training_videos();
+$play_svg = '<svg class="tv-icon-play" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+$up_svg = '<svg class="tv-icon-upload" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -32,33 +36,24 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
-                <?php
-                $tv_title = 'How to create modification requests for schedule coordinators?';
-                $tv_category = 'Modifications & Drafts';
-                $tv_assign = 'Scheduling Coordinator';
-                $tv_added = 'Oct 10, 2025 at 9:44 PM';
-                $tv_version = '2.1.0';
-                $play_svg = '<svg class="tv-icon-play" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
-                $up_svg = '<svg class="tv-icon-upload" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
-                for ($r = 0; $r < 5; $r++) :
-                ?>
+                <?php foreach ($training_videos as $tv) : ?>
                 <tr>
                     <td>
                         <div class="tv-video-cell">
                             <span class="tv-thumb" aria-hidden="true"></span>
-                            <strong class="tv-video-title"><?= htmlspecialchars($tv_title) ?></strong>
+                            <strong class="tv-video-title"><?= htmlspecialchars($tv['title'], ENT_QUOTES, 'UTF-8') ?></strong>
                         </div>
                     </td>
-                    <td><?= htmlspecialchars($tv_category) ?></td>
-                    <td><?= htmlspecialchars($tv_assign) ?></td>
-                    <td><?= htmlspecialchars($tv_added) ?></td>
-                    <td><?= htmlspecialchars($tv_version) ?></td>
+                    <td><?= htmlspecialchars($tv['category'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($tv['assign_to'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($tv['added_label'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($tv['version'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td class="actions tv-actions">
                         <button type="button" class="btn btn-primary btn-sm btn-tv-play"><?= $play_svg ?> Play</button>
                         <button type="button" class="btn btn-outline btn-sm btn-tv-upload-version"><?= $up_svg ?> Upload New Version</button>
                     </td>
                 </tr>
-                <?php endfor; ?>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>

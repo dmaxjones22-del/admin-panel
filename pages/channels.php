@@ -1,5 +1,7 @@
 <?php
 $page_title = 'Channels';
+require_once __DIR__ . '/../includes/data.php';
+$channels = fusion_channels();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -44,102 +46,24 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($channels as $ch) : ?>
                 <tr>
-                    <td>1</td>
+                    <td><?= (int) $ch['list_index'] ?></td>
                     <td>
                         <div class="table-cell-media">
-                            <span class="table-cell-media__thumb" aria-hidden="true">BN</span>
-                            <strong>BNN Bloomberg</strong>
+                            <span class="table-cell-media__thumb" aria-hidden="true"><?= htmlspecialchars($ch['thumb_initials'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <strong><?= htmlspecialchars($ch['display_name'], ENT_QUOTES, 'UTF-8') ?></strong>
                         </div>
                     </td>
-                    <td>Infotainment</td>
-                    <td>CHL-85</td>
-                    <td>132</td>
+                    <td><?= htmlspecialchars($ch['category'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($ch['channel_code'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= (int) $ch['channel_num'] ?></td>
                     <td class="actions">
                         <button class="btn btn-edit btn-sm">Edit</button>
                         <button class="btn btn-danger btn-sm">Delete</button>
                     </td>
                 </tr>
-                <tr>
-                    <td>2</td>
-                    <td>
-                        <div class="table-cell-media">
-                            <span class="table-cell-media__thumb" aria-hidden="true">CB</span>
-                            <strong>CBC News Network</strong>
-                        </div>
-                    </td>
-                    <td>News &amp; Headlines</td>
-                    <td>CHL-67</td>
-                    <td>205</td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>
-                        <div class="table-cell-media">
-                            <span class="table-cell-media__thumb" aria-hidden="true">BN</span>
-                            <strong>BNN Bloomberg</strong>
-                        </div>
-                    </td>
-                    <td>Infotainment</td>
-                    <td>CHL-85</td>
-                    <td>132</td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>
-                        <div class="table-cell-media">
-                            <span class="table-cell-media__thumb" aria-hidden="true">CB</span>
-                            <strong>CBC News Network</strong>
-                        </div>
-                    </td>
-                    <td>News &amp; Headlines</td>
-                    <td>CHL-67</td>
-                    <td>205</td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>
-                        <div class="table-cell-media">
-                            <span class="table-cell-media__thumb" aria-hidden="true">BN</span>
-                            <strong>BNN Bloomberg</strong>
-                        </div>
-                    </td>
-                    <td>Infotainment</td>
-                    <td>CHL-85</td>
-                    <td>132</td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>6</td>
-                    <td>
-                        <div class="table-cell-media">
-                            <span class="table-cell-media__thumb" aria-hidden="true">CB</span>
-                            <strong>CBC News Network</strong>
-                        </div>
-                    </td>
-                    <td>News &amp; Headlines</td>
-                    <td>CHL-67</td>
-                    <td>205</td>
-                    <td class="actions">
-                        <button class="btn btn-edit btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
         <div class="table-footer">

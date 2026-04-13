@@ -1,6 +1,8 @@
 <?php
 $page_title = 'Users / Managers';
 $extra_stylesheets = ['assets/css/users.css'];
+require_once __DIR__ . '/../includes/data.php';
+$users = fusion_users();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -59,196 +61,51 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($users as $u) :
+                    $projs = fusion_json_list($u['projects_json']);
+                    $accs = fusion_json_list($u['accommodations_json']);
+                    $arms = fusion_json_list($u['assigned_rooms_json']);
+                    $active = !empty($u['app_active']);
+                    $badge = $active ? 'badge-success' : 'badge-inactive';
+                    $badgeLabel = $active ? 'Active' : 'Inactive';
+                ?>
                 <tr>
-                    <td>26</td>
+                    <td><?= (int) $u['list_index'] ?></td>
                     <td class="user-name-cell">
-                        <div class="user-name">John Smith</div>
-                        <div class="user-email">johnsmith@email.com</div>
+                        <div class="user-name"><?= htmlspecialchars($u['full_name'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <div class="user-email"><?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?></div>
                     </td>
-                    <td>123 456 789</td>
-                    <td>Manager</td>
+                    <td><?= htmlspecialchars($u['phone'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($u['role_name'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td>
                         <div class="user-cell-tags">
-                            <span class="user-cell-tag">Mt. Bracey Cedar Project</span>
+                            <?php foreach ($projs as $tag) : ?>
+                            <span class="user-cell-tag"><?= htmlspecialchars($tag, ENT_QUOTES, 'UTF-8') ?></span>
+                            <?php endforeach; ?>
                         </div>
                     </td>
                     <td>
                         <div class="user-cell-tags">
-                            <span class="user-cell-tag">Mt. Bracey Lodge</span>
+                            <?php foreach ($accs as $tag) : ?>
+                            <span class="user-cell-tag"><?= htmlspecialchars($tag, ENT_QUOTES, 'UTF-8') ?></span>
+                            <?php endforeach; ?>
                         </div>
                     </td>
-                    <td><span class="badge badge-success">Active</span></td>
+                    <td><span class="badge <?= htmlspecialchars($badge, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($badgeLabel, ENT_QUOTES, 'UTF-8') ?></span></td>
                     <td>
                         <div class="user-cell-tags">
-                            <span class="user-cell-tag">Dorm A - 30</span>
+                            <?php foreach ($arms as $tag) : ?>
+                            <span class="user-cell-tag"><?= htmlspecialchars($tag, ENT_QUOTES, 'UTF-8') ?></span>
+                            <?php endforeach; ?>
                         </div>
                     </td>
-                    <td class="col-total-rooms">30</td>
+                    <td class="col-total-rooms"><?= (int) $u['total_rooms'] ?></td>
                     <td class="actions">
                         <button type="button" class="btn btn-edit btn-sm">Edit</button>
                         <button type="button" class="btn btn-danger btn-sm">Delete</button>
                     </td>
                 </tr>
-                <tr>
-                    <td>27</td>
-                    <td class="user-name-cell">
-                        <div class="user-name">John Smith</div>
-                        <div class="user-email">johnsmith@email.com</div>
-                    </td>
-                    <td>123 456 789</td>
-                    <td>Camp field liaison</td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Mt. Bracey Cedar Project</span>
-                            <span class="user-cell-tag">NorthStar Phase 2</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Mt. Bracey Lodge</span>
-                            <span class="user-cell-tag">DVN 1</span>
-                            <span class="user-cell-tag">DVN 2</span>
-                            <span class="user-cell-tag">ANC 154</span>
-                        </div>
-                    </td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Dorm A - 22</span>
-                            <span class="user-cell-tag">Dorm G - 30</span>
-                            <span class="user-cell-tag">Wellsite 1 - 2</span>
-                        </div>
-                    </td>
-                    <td class="col-total-rooms">57</td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>28</td>
-                    <td class="user-name-cell">
-                        <div class="user-name">Maria Chen</div>
-                        <div class="user-email">m.chen@fusionops.ca</div>
-                    </td>
-                    <td>604 221 8890</td>
-                    <td>Admin</td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Emerson Creek Build</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Emerson Creek East Camp</span>
-                        </div>
-                    </td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Trailer Row 1 - 40</span>
-                        </div>
-                    </td>
-                    <td class="col-total-rooms">40</td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>29</td>
-                    <td class="user-name-cell">
-                        <div class="user-name">Devon Miller</div>
-                        <div class="user-email">devon.miller@northstar.ca</div>
-                    </td>
-                    <td>780 555 0142</td>
-                    <td>Manager</td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">NorthStar Phase 2</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Horizon North Satellite Lodge</span>
-                        </div>
-                    </td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Modular A - 48</span>
-                            <span class="user-cell-tag">Site 12 - 6</span>
-                        </div>
-                    </td>
-                    <td class="col-total-rooms">54</td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>30</td>
-                    <td class="user-name-cell">
-                        <div class="user-name">Sarah Okonkwo</div>
-                        <div class="user-email">s.okonkwo@cgl.ca</div>
-                    </td>
-                    <td>403 882 7711</td>
-                    <td>Camp field liaison</td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Bracey Lodge Expansion</span>
-                            <span class="user-cell-tag">Wind Farm Housing</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Bracey Main Lodge</span>
-                            <span class="user-cell-tag">Prairie Wind South</span>
-                        </div>
-                    </td>
-                    <td><span class="badge badge-inactive">Inactive</span></td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Block 2 - 24</span>
-                        </div>
-                    </td>
-                    <td class="col-total-rooms">24</td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>31</td>
-                    <td class="user-name-cell">
-                        <div class="user-name">Alex Rivera</div>
-                        <div class="user-email">alex.rivera@eaglecreek.io</div>
-                    </td>
-                    <td>416 330 9004</td>
-                    <td>Manager</td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Eagle Creek Camp</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Eagle Creek River Hotel</span>
-                        </div>
-                    </td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>
-                        <div class="user-cell-tags">
-                            <span class="user-cell-tag">Tower Floor 2 - 32</span>
-                            <span class="user-cell-tag">Wellsite East - 4</span>
-                        </div>
-                    </td>
-                    <td class="col-total-rooms">36</td>
-                    <td class="actions">
-                        <button type="button" class="btn btn-edit btn-sm">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
         <div class="table-footer">

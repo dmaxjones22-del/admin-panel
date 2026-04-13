@@ -1,5 +1,7 @@
 <?php
 $page_title = 'Polling';
+require_once __DIR__ . '/../includes/data.php';
+$polls = fusion_polls();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -40,27 +42,12 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
-                <?php
-                $q1 = 'How comfortable do you feel in your living space (cleanliness, safety, privacy)?';
-                $q2 = 'How satisfied are you with meals, activities, and facilities provided?';
-                $poll_rows = [
-                    [$q1, true],
-                    [$q2, false],
-                    [$q1, true],
-                    [$q2, true],
-                    [$q1, false],
-                    [$q2, true],
-                    [$q1, true],
-                    [$q2, false],
-                    [$q1, false],
-                    [$q2, true],
-                ];
-                foreach ($poll_rows as $i => $pr) :
-                    $active = $pr[1];
+                <?php foreach ($polls as $i => $pr) :
+                    $active = !empty($pr['is_active']);
                 ?>
                 <tr>
-                    <td><?= $i + 1 ?></td>
-                    <td><strong><?= htmlspecialchars($pr[0]) ?></strong></td>
+                    <td><?= (int) $i + 1 ?></td>
+                    <td><strong><?= htmlspecialchars($pr['question'], ENT_QUOTES, 'UTF-8') ?></strong></td>
                     <td>
                         <?php if ($active) : ?>
                         <span class="badge badge-success">Active</span>

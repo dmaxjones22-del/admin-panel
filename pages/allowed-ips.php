@@ -1,5 +1,7 @@
 <?php
 $page_title = 'Allowed IPs';
+require_once __DIR__ . '/../includes/data.php';
+$ip_rows = fusion_allowed_ips();
 include __DIR__ . '/../includes/layout-open.php';
 ?>
     <div class="page-header">
@@ -48,21 +50,7 @@ include __DIR__ . '/../includes/layout-open.php';
                 </tr>
             </thead>
             <tbody>
-                <?php
-                $ip_rows = [
-                    ['camp' => 'North Star 2 - Courtyard Lodge', 'ips' => ['184.71.100.21', '184.71.100.22', '184.71.100.23'], 'timing' => '5:30 AM - 8:30 PM'],
-                    ['camp' => 'CIVEO - Red Earth Creek', 'ips' => ['184.71.100.24', '184.71.100.25'], 'timing' => 'Access Any Time'],
-                    ['camp' => 'North Star 2 - Courtyard Lodge', 'ips' => ['184.71.100.26', '184.71.100.27', '184.71.100.28', '184.71.100.29'], 'timing' => '5:30 AM - 8:30 PM'],
-                    ['camp' => 'CIVEO - Red Earth Creek', 'ips' => ['184.71.100.30'], 'timing' => 'Access Any Time'],
-                    ['camp' => 'North Star 2 - Courtyard Lodge', 'ips' => ['184.71.100.31', '184.71.100.32'], 'timing' => '6:00 AM - 9:00 PM'],
-                    ['camp' => 'CIVEO - Red Earth Creek', 'ips' => ['184.71.100.33', '184.71.100.34', '184.71.100.35'], 'timing' => 'Access Any Time'],
-                    ['camp' => 'North Star 2 - Courtyard Lodge', 'ips' => ['184.71.100.36', '184.71.100.37'], 'timing' => '5:30 AM - 8:30 PM'],
-                    ['camp' => 'CIVEO - Red Earth Creek', 'ips' => ['184.71.100.38', '184.71.100.10'], 'timing' => 'Access Any Time'],
-                    ['camp' => 'North Star 2 - Courtyard Lodge', 'ips' => ['184.71.100.39', '184.71.100.40', '184.71.100.41'], 'timing' => '5:30 AM - 8:30 PM'],
-                    ['camp' => 'CIVEO - Red Earth Creek', 'ips' => ['184.71.100.42', '184.71.100.43'], 'timing' => 'Access Any Time'],
-                ];
-                foreach ($ip_rows as $i => $row) :
-                ?>
+                <?php foreach ($ip_rows as $i => $row) : ?>
                 <tr>
                     <td><?= $i + 1 ?></td>
                     <td><?= htmlspecialchars($row['camp']) ?></td>
